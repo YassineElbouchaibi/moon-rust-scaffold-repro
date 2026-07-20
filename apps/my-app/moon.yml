@@ -7,3 +7,10 @@ dependsOn:
 tasks:
   build:
     command: 'cargo build --package my-app'
+    # Build the library first (mirrors dependsOn). This is what makes
+    # `moon run my-app:build` compile my-lib's targets — including the phantom
+    # empty `bin "my-lib"` scaffolded into the docker image — and hit E0601.
+    # (A plain `cargo build --package my-app` would only build my-lib's *lib*
+    # target and would NOT surface the bug.)
+    deps:
+      - 'my-lib:build'
