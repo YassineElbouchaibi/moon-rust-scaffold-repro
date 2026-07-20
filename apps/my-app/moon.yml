@@ -1,0 +1,9 @@
+language: 'rust'
+layer: 'application'
+
+dependsOn:
+  - 'my-lib'
+
+tasks:
+  build:
+    command: 'cargo build --package my-app'

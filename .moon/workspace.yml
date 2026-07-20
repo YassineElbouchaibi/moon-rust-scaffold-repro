@@ -1,0 +1,4 @@
+# Auto-discover all projects under apps/* and packages/*.
+projects:
+  - 'apps/*'
+  - 'packages/*'

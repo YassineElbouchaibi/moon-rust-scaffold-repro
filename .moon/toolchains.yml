@@ -1,0 +1,7 @@
+# Enable moon's built-in Rust toolchain.
+#
+# On moon 2.4.2 this resolves the `rust_toolchain` plugin v1.0.6, whose
+# `scaffold_docker` (toolchains/rust/src/tier1.rs) writes an *empty*
+# `src/main.rs` (and `src/lib.rs`) into every project during the `Configs`
+# scaffold phase — the behavior this repro is about.
+rust: {}

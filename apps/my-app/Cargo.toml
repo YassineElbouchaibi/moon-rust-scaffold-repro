@@ -1,0 +1,9 @@
+[package]
+name = "my-app"
+version = "0.1.0"
+edition = "2021"
+
+# Binary crate: it has `src/main.rs` and depends on the library-only crate.
+
+[dependencies]
+my-lib = { path = "../../packages/my-lib" }

@@ -1,0 +1,15 @@
+[package]
+name = "my-lib"
+version = "0.1.0"
+edition = "2021"
+
+# Library-only crate: it has `src/lib.rs`, NO `src/main.rs`, and no explicit
+# `[[bin]]` target. This is the crate shape that the scaffold bug breaks.
+#
+# The workaround for the bug is to uncomment the line below, which stops cargo's
+# binary auto-discovery from picking up the phantom empty `src/main.rs` that the
+# Rust toolchain plugin writes during the docker `Configs` scaffold phase:
+#
+# autobins = false
+
+[dependencies]

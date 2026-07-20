@@ -1,0 +1,6 @@
+language: 'rust'
+layer: 'library'
+
+tasks:
+  build:
+    command: 'cargo build --package my-lib'
